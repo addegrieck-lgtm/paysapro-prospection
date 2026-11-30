@@ -10,6 +10,7 @@ import { ProspectsPage } from './pages/ProspectsPage';
 const lazyPage = <K extends string>(load: () => Promise<Record<K, () => ReactNode>>, name: K) => lazy(() => load().then((m) => ({ default: m[name] })));
 
 const ProspectPage = lazyPage(() => import('./pages/ProspectPage'), 'ProspectPage');
+const DemoSitePage = lazyPage(() => import('./pages/DemoSitePage'), 'DemoSitePage');
 const ProspectFormPage = lazyPage(() => import('./pages/ProspectFormPage'), 'ProspectFormPage');
 const ImportPage = lazyPage(() => import('./pages/ImportPage'), 'ImportPage');
 const SegmentsPage = lazyPage(() => import('./pages/SegmentsPage'), 'SegmentsPage');
@@ -63,6 +64,7 @@ export default function App() {
                 <Route path="prospects/new" element={<ProspectFormPage />} />
                 <Route path="prospects/:id" element={<ProspectPage />} />
                 <Route path="prospects/:id/edit" element={<ProspectFormPage />} />
+                <Route path="prospects/:id/site" element={<DemoSitePage />} />
                 <Route path="import" element={<ImportPage />} />
                 <Route path="duplicates" element={<DuplicatesPage />} />
                 <Route path="performance" element={<PerformancePage />} />

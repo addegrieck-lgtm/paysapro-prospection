@@ -248,6 +248,12 @@ export function ProspectPage() {
         <Button variant="secondary" icon={<Search className="h-5 w-5" />} onClick={() => setDialog('web')}>
           Rechercher sur le web
         </Button>
+        {offer.id === 'agence' && !p.anonymized && (
+          // Signe & Seine : site vitrine prêt à montrer, généré depuis la fiche
+          <ButtonLink to={`/prospects/${p.id}/site`} variant={p.website ? 'secondary' : 'soft'} icon={<Sparkles className="h-5 w-5" />}>
+            Générer le site démo
+          </ButtonLink>
+        )}
         {p.website && (
           <a href={p.website} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold hover:bg-surface-2">
             <Globe className="h-5 w-5" aria-hidden /> Site

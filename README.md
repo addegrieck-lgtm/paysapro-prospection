@@ -27,6 +27,15 @@ pas adapté au téléphone, copyright ancien, site gratuit sans nom de domaine �
 Signe & Seine). Facultatif, avec une clé posée sur le relais : **recherche web** (Brave Search) et **fiches Google**
 (Google Places). Voir [worker/README.md](worker/README.md#services-facultatifs--recherche-web-et-fiches-google).
 
+### Site démo (Signe & Seine)
+
+Sur une fiche prospect de l'espace Signe & Seine, **Générer le site démo** crée un site vitrine complet en un seul fichier HTML,
+à partir de la fiche (nom, métier déduit du code NAF, commune, téléphone, zone, note Google si elle est connue).
+Deux modèles inspirés des thèmes premium de chaque métier : **Jardin** (paysagistes, élagueurs) et **Chantier** (artisans du BTP),
+avec textes de prestations par métier et photos d'illustration libres de droits (Unsplash), remplaçables par celles de l'entreprise.
+Aucun avis ni chiffre n'est inventé. Mode aperçu par défaut : bandeau « site non publié » et `noindex`.
+Code : `src/domain/demoSite.ts` (métiers, photos), `src/domain/demoSiteRender.ts` (modèles), `src/pages/DemoSitePage.tsx`.
+
 ## Démarrer
 
 ```bash
